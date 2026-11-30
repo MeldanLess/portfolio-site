@@ -208,7 +208,7 @@ describe('карточки проектов', () => {
   // когда проект развёрнут и задокументирован, а не в день, когда начат.
   // Незаконченная работа в списке — именно то, ради чего этот набор тестов и
   // существует.
-  const SHIPPED = ['portfolio-site', 'rest-api', 'kopilka', 'study-bot'];
+  const SHIPPED = ['portfolio-site', 'rest-api', 'kopilka', 'study-bot', 'vacancy-dashboard'];
 
   const cards = [...html.matchAll(/<article class="card[^"]*">([\s\S]*?)<\/article>/g)].map(
     (match) => match[1]
@@ -259,9 +259,13 @@ describe('карточки проектов', () => {
 
   // Метка «Онлайн» обещает живой адрес. Проект, который не задеплоен, так
   // называть нельзя: сайт не должен обещать больше, чем есть.
+  //
+  // Проверяется именно текст метки, а не её класс: у карточки может быть
+  // зелёная метка «Есть данные» — это не обещание живого адреса.
   test('метка «Онлайн» стоит только у проекта с живым адресом', () => {
-    const live = cards.filter((card) => card.includes('badge-live'));
-    for (const card of live) {
+    for (const card of cards) {
+      const badge = card.match(/<span class="badge[^"]*">([^<]+)<\/span>/);
+      if (!badge || badge[1].trim() !== 'Онлайн') continue;
       const hrefs = [...card.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
       const hasLiveAddress = hrefs.some((href) => !href.includes('github.com'));
       assert.ok(hasLiveAddress, 'карточка обещает «Онлайн», но живого адреса у неё нет');

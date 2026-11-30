@@ -132,9 +132,9 @@
       <div class="container strip-inner reveal">
         <span class="strip-label" id="currently">Сейчас</span>
         <p class="strip-text">
-          Опубликовал учебного бота в Telegram: дедлайны словами, напоминания и сжатие
-          заметок. Остальное — в работе: трекер «Копилка» ждёт развёртывания, дашборд по
-          рынку вакансий hh.ru — настоящей выгрузки с hh.ru.
+          Собрал 2000 вакансий с hh.ru и посчитал зарплаты, цену опыта и частые
+          технологии. Остальное — в работе: трекер «Копилка» ждёт развёртывания,
+          дашборд по рынку вакансий — хостинга.
         </p>
       </div>
     </section>
@@ -212,6 +212,26 @@
 
           <article class="card reveal">
             <div class="card-top">
+              <h3>Аналитика рынка вакансий hh.ru</h3>
+              <span class="badge badge-live">Есть данные</span>
+            </div>
+            <p class="card-body">
+              2000 вакансий через открытый API hh.ru и три ответа о рынке ИТ-труда:
+              медиана «на руки» по городам, цена опыта и самые частые технологии.
+              Зарплаты приведены к «на руки», нижние границы вилок «от» названы прямо,
+              а выборка — новейшие вакансии: API не отдаёт глубже двадцати страниц.
+            </p>
+            <ul class="tag-list">
+              <li>Python</li><li>pandas</li><li>Jupyter</li><li>Streamlit</li><li>httpx</li>
+            </ul>
+            <p class="card-links">
+              <a href="https://github.com/MeldanLess/vacancy-dashboard" rel="noopener">Исходники</a>
+              <a href="https://github.com/MeldanLess/vacancy-dashboard#результаты" rel="noopener">Результаты</a>
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
               <h3>Учебный бот в Telegram</h3>
               <span class="badge badge-live">Работает</span>
             </div>
@@ -233,9 +253,9 @@
         </div>
 
         <p class="work-note reveal">
-          Впереди ещё один: дашборд по рынку вакансий hh.ru — код готов, ждёт
-          настоящей выгрузки с hh.ru. Каждый проект попадает сюда в день, когда его
-          код готов, покрыт тестами и задокументирован, а не в день, когда начат.
+          Впереди интерактивный дашборд по тому же рынку вакансий — те же три
+          ответа с фильтрами. Каждый проект попадает сюда в день, когда его код
+          готов, покрыт тестами и задокументирован, а не в день, когда начат.
         </p>
       </div>
     </section>
