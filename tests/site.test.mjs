@@ -34,6 +34,7 @@ async function exists(path) {
 
 const html = await read('index.html');
 const js = await read('js/main.js');
+const css = await read('css/styles.css');
 
 describe('обязательные файлы', () => {
   const required = [
@@ -110,6 +111,17 @@ describe('структура документа', () => {
 
   test('у переключателя темы есть подпись', () => {
     assert.match(html, /id="theme-toggle"[\s\S]{0,200}aria-label="[^"]+"/);
+  });
+});
+
+describe('сетка не вылезает за узкий экран', () => {
+  test('колонки проектов сжимаются уже контейнера', () => {
+    assert.match(css, /minmax\(min\(100%,\s*290px\)/);
+    assert.doesNotMatch(css, /minmax\(290px,/);
+  });
+
+  test('колонки навыков сжимаются уже контейнера', () => {
+    assert.match(css, /minmax\(min\(100%,\s*230px\)/);
   });
 });
 
